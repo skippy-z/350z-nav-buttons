@@ -4,7 +4,19 @@ Turns the factory navigation switch panel from a Nissan 350Z into a USB keyboard
 
 It needs an RP2040-Zero, four resistors and a small 3D-printed case. The board wakes the switch up, decodes its messages (SAE J1850 PWM) and sends ordinary key presses. The computer needs no driver.
 
-![Exploded view of the adapter](docs/images/exploded.png)
+![Finished adapter: connector, wires and closed case](docs/images/built-finished.jpg)
+
+## What it should look like
+
+With the lid off, showing the resistors and the RP2040-Zero soldered at GND, 1 and 2:
+
+![Inside the finished adapter](docs/images/built-inside.jpg)
+
+> [!TIP]
+> When I made this one, I used female breadboard jumper wires. They happen to line up perfectly with the pins inside the nav unit, so they push straight on.
+
+> [!IMPORTANT]
+> The jumper wire colours in these photos **don't match** the colours in the diagrams. Go by the pin numbers, not the colours in the photos.
 
 ## What you need
 
@@ -12,6 +24,7 @@ It needs an RP2040-Zero, four resistors and a small 3D-printed case. The board w
 - Waveshare RP2040-Zero or a clone, **without** header pins soldered on
 - 2 × 4.7 kΩ and 2 × 8.2 kΩ resistors, ¼ W
 - A switched 12 V feed with a 1 A fuse
+- 7 female breadboard jumper wires, to push onto the pins inside the nav unit
 - USB-C **data** cable, thin wire, soldering iron and multimeter
 - 3D-printed [case, lid and solder board](case)
 

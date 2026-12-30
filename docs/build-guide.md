@@ -17,6 +17,18 @@ Load the firmware first (see the [README](../README.md#load-the-firmware)), beca
 
 The button backlight is on, at full brightness, whenever the switch has power. To try it on a breadboard first, use the [breadboard diagram](images/breadboard-wiring.svg), which also shows the connector's pin order.
 
+Female breadboard jumper wires line up with the pins inside the nav unit and push straight on. Their colours won't match the diagrams, so label each one with its pin number (1 to 7) before you start soldering. Wherever this guide names a wire by colour, use the jumper on that pin:
+
+| Pin | Colour in this guide |
+|---|---|
+| 1 | orange |
+| 2 | yellow |
+| 3 | black/white |
+| 4 | red |
+| 5 | green |
+| 6 | black |
+| 7 | black/yellow |
+
 ## 3. Top: where the parts go
 
 ![Board from above](images/board-top.svg)
@@ -36,6 +48,10 @@ This is the board turned over, so left and right are swapped. Each colour is one
 3. Feed the wires in from the top: orange, yellow and car 12 V in one slot, the three grounds and car ground in the other, red and green in their own holes. They all leave through the gap in the end of the case. Red and green suit wire up to about 1.6 mm across, including insulation.
 4. Turn the board over and join everything of the same colour, as drawn. Keep joints lower than the grey walls, and keep bare wire out of the opening.
 5. Solder for about 2 seconds at a time, because the plastic softens.
+
+The finished board should look like this from above:
+
+![Inside the finished adapter](images/built-inside.jpg)
 
 ## 6. Check with a multimeter, before connecting power
 
