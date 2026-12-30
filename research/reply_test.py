@@ -2,7 +2,7 @@
 # Run from RAM with:  python -m mpremote run research/reply_test.py
 #
 # Sends a one-byte in-frame reply after each message, THROUGH the 4.7k resistors.
-# Never run this with red or green wired straight to the Pico.
+# Never run this with red or green wired straight to the board.
 #   GP1 (red, BUS+):   released at rest, driven only while replying
 #   GP2 (green, BUS-): held high at rest, low during each pulse
 

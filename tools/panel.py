@@ -2,9 +2,8 @@
 
   python panel.py
 
-Works with the RP2040-Zero (USB keyboard) or the Pico (recorder). Needs capture.py
-in the same folder. The bottom lines show whether the switch can be heard, and
-which key the PC received (only while this window is in front).
+Needs capture.py in the same folder. The bottom lines show whether the switch can
+be heard, and which key the PC received (only while this window is in front).
 """
 import math
 import queue
@@ -42,12 +41,12 @@ KEY_NAMES = {0x25: "Left", 0x26: "Up", 0x27: "Right", 0x28: "Down", 0x0D: "Enter
 KEY_NAMES.update({0x7C + i: f"F{13 + i}" for i in range(12)})
 
 
-def read_pico(out):
+def read_board(out):
     """Background thread: keeps connecting, and puts (kind, value) on the queue."""
     import serial
     from serial.tools import list_ports
     while True:
-        ports = [p.device for p in list_ports.comports() if p.vid == capture.PICO_VID]
+        ports = [p.device for p in list_ports.comports() if p.vid == capture.BOARD_VID]
         if not ports:
             out.put(("status", "Board not found: plug in its USB cable"))
             time.sleep(1)
@@ -173,7 +172,7 @@ class Panel:
 def main():
     root = tk.Tk()
     panel = Panel(root)
-    threading.Thread(target=read_pico, args=(panel.events,), daemon=True).start()
+    threading.Thread(target=read_board, args=(panel.events,), daemon=True).start()
     panel.tick()
     root.mainloop()
 

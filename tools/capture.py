@@ -14,11 +14,11 @@ from collections import Counter
 from pathlib import Path
 
 OUT = Path(__file__).with_name("captures.jsonl")
-PICO_VID = 0x2E8A
+BOARD_VID = 0x2E8A
 
 
 def parse(line):
-    """One line from the Pico -> dict, or None if it is damaged or a comment."""
+    """One line from the board -> dict, or None if it is damaged or a comment."""
     p = line.strip().split(",")
     try:
         if p[0] == "F" and len(p) >= 6:
@@ -109,7 +109,7 @@ def verdict(label, events, baseline):
 
 def find_port():
     from serial.tools import list_ports
-    ports = [p.device for p in list_ports.comports() if p.vid == PICO_VID]
+    ports = [p.device for p in list_ports.comports() if p.vid == BOARD_VID]
     if len(ports) != 1:
         sys.exit("No board found: check the cable carries data, not just power." if not ports
                  else f"Several boards found, choose one with --port: {ports}")
@@ -132,7 +132,7 @@ class Reader(threading.Thread):
                 keep = self.keep
                 if event and keep is not None:
                     keep.append(event)
-        except Exception as e:              # Pico unplugged, port closed
+        except Exception as e:              # board unplugged, port closed
             self.error = e
 
 
@@ -142,9 +142,9 @@ def record(reader, label, seconds):
     time.sleep(seconds)
     reader.keep = None
     if reader.error:
-        sys.exit(f"Lost the connection to the Pico: {reader.error}")
+        sys.exit(f"Lost the connection to the board: {reader.error}")
     if not any(e["type"] == "status" for e in events):
-        sys.exit("The Pico is connected but silent. Unplug it, plug it back in and try again.")
+        sys.exit("The board is connected but silent. Unplug it, plug it back in and try again.")
     events = list(events)
     with OUT.open("a", encoding="utf-8") as f:
         f.write(json.dumps({"label": label, "seconds": seconds, "events": events}) + "\n")
@@ -159,7 +159,7 @@ def record(reader, label, seconds):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--port", help="serial port, e.g. COM5 (default: find the Pico)")
+    ap.add_argument("--port", help="serial port, e.g. COM5 (default: find the board)")
     ap.add_argument("--label", help="record once under this name, then exit")
     ap.add_argument("--seconds", type=float, default=6)
     args = ap.parse_args()

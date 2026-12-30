@@ -1,6 +1,6 @@
 # Looks for the display message that wakes the buttons, by changing one byte at
 # a time in the switch's own hello: <n> 24 04 01.
-# Needs talk_test.py on the Pico. Run with: python -m mpremote run research/scan_test.py
+# Needs talk_test.py on the board. Run with: python -m mpremote run research/scan_test.py
 
 import time
 import talk_test

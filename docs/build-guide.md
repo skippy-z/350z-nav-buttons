@@ -15,7 +15,7 @@ Load the firmware first (see the [README](../README.md#load-the-firmware)), beca
 
 ![Wiring diagram](images/wiring.svg)
 
-The button backlight is on, at full brightness, whenever the switch has power. To try it on a breadboard first, use the [breadboard diagram](images/breadboard-wiring.png), which also shows the connector's pin order.
+The button backlight is on, at full brightness, whenever the switch has power. To try it on a breadboard first, use the [breadboard diagram](images/breadboard-wiring.svg), which also shows the connector's pin order.
 
 ## 3. Top: where the parts go
 

@@ -1,4 +1,4 @@
-# 350Z nav switch bus driver and recorder (MicroPython, RP2040-Zero or Pico).
+# 350Z nav switch bus driver and recorder (MicroPython, RP2040-Zero).
 #
 # The switch speaks SAE J1850 PWM and expects each message to be answered with
 # a one-byte in-frame reply. After power-up it asks <n> 24 04 01 twice a second
@@ -7,6 +7,7 @@
 #
 # The replies go out THROUGH the 4.7k resistors. Never wire red or green
 # straight to the board.
+# GP1 and GP2 are the pins marked 1 and 2 on the RP2040-Zero.
 #   GP1 - 4.7k - red   (BUS+), 8.2k from GP1 to ground. Driven only while replying.
 #   GP2 - 4.7k - green (BUS-), 8.2k from GP2 to ground. Held high, low during pulses.
 #

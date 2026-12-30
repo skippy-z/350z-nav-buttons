@@ -1,5 +1,5 @@
 # Finds which message makes a freshly powered switch stop saying hello.
-# Needs talk_test.py on the Pico. Start it, then reconnect the switch's 12V.
+# Needs talk_test.py on the board. Start it, then reconnect the switch's 12V.
 
 import time
 import talk_test

@@ -8,7 +8,7 @@ It needs an RP2040-Zero, four resistors and a small 3D-printed case. The board w
 
 ## What you need
 
-- The nav switch panel, with the 7-wire connector shown [here](docs/images/breadboard-wiring.png)
+- The nav switch panel, with the 7-wire connector shown [here](docs/images/breadboard-wiring.svg)
 - Waveshare RP2040-Zero or a clone, **without** header pins soldered on
 - 2 × 4.7 kΩ and 2 × 8.2 kΩ resistors, ¼ W
 - A switched 12 V feed with a 1 A fuse
@@ -34,7 +34,7 @@ Check your connector against the wire colours and positions before you connect a
 
 You need [Python 3](https://www.python.org/downloads/) on a PC, and this repository downloaded (**Code → Download ZIP**, or `git clone`).
 
-1. Download [MicroPython for the Raspberry Pi Pico](https://micropython.org/download/RPI_PICO/), which also runs on the RP2040-Zero. v1.29.0 is known to work.
+1. Download MicroPython from [this page](https://micropython.org/download/RPI_PICO/). It is labelled "Raspberry Pi Pico", but it is the right file for the RP2040-Zero, which has the same chip. v1.29.0 is known to work.
 2. Hold **BOOT** while plugging the board in, then copy the `.uf2` file to the drive that appears.
 3. In a terminal opened in this repository's folder:
 

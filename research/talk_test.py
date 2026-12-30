@@ -1,4 +1,4 @@
-# Talks to the 350Z nav switch as if the Pico were the car's display.
+# Talks to the 350Z nav switch as if the board were the car's display.
 # Run from RAM with:  python -m mpremote run research/talk_test.py
 # Uses the same wiring and 4.7k resistors as the finished adapter.
 

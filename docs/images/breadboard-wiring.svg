@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1540" role="img" aria-label="Breadboard wiring for the RP2040-Zero" font-family="Segoe UI, Arial, sans-serif">
+<style>
+.o{fill:none;stroke:#333;stroke-width:11;stroke-linejoin:round}
+.w{fill:none;stroke-width:7;stroke-linejoin:round}
+.g{fill:none;stroke:#222;stroke-width:7;stroke-linejoin:round}
+.t{font-size:17px;fill:#222}.b{font-weight:700}.m{text-anchor:middle}.e{text-anchor:end}
+.wh{fill:#fff}.s{font-size:15px}
+</style>
+<rect width="1200" height="1540" fill="#fff"/>
+<text x="600" y="48" class="m b" font-size="30">350Z nav switch → RP2040-Zero</text>
+<text x="600" y="80" class="m t">Breadboard version of the adapter. Dots are joins. Where wires cross without a dot, they are not joined.</text>
+
+<!-- ground rail -->
+<path class="g" d="M50 720V125H1150V1188H860"/>
+<text x="600" y="115" class="m t b">COMMON GROUND</text>
+
+<!-- connector wires -->
+<path class="g" d="M190 320V370H50"/><path class="w" stroke="#ffd400" style="stroke-width:3" d="M190 320V370H50"/>
+<path class="g" d="M270 320V415H50"/>
+<path class="o" d="M430 320V1188H620"/><path class="w" stroke="#e02424" d="M430 320V1188H620"/>
+<path class="o" d="M350 320V1154H414a16 16 0 0 1 32 0H620"/><path class="w" stroke="#1f9d4d" d="M350 320V1154H414a16 16 0 0 1 32 0H620"/>
+<path class="g" d="M510 320V500H1150"/><path class="w" stroke="#fff" style="stroke-width:3" d="M510 320V500H1150"/>
+<path class="o" d="M590 320V390H670"/><path class="w" stroke="#ffd400" d="M590 320V390H670"/>
+<path class="o" d="M670 320V390H860"/><path class="w" stroke="#ff7a1a" d="M670 320V390H860"/>
+<path class="g" d="M1060 390H1150"/>
+<g fill="#222"><circle cx="50" cy="370" r="9"/><circle cx="50" cy="415" r="9"/><circle cx="670" cy="390" r="9"/><circle cx="1150" cy="390" r="9"/><circle cx="1150" cy="500" r="9"/><circle cx="50" cy="720" r="9"/><circle cx="350" cy="720" r="9"/><circle cx="430" cy="720" r="9"/><circle cx="1150" cy="720" r="9"/></g>
+
+<!-- connector -->
+<text x="430" y="172" class="m t b">Black connector: wire side, numbers facing you</text>
+<rect x="145" y="188" width="570" height="134" rx="8" fill="#26282c"/>
+<g class="m" fill="#fff">
+<g font-size="30" font-weight="700"><text x="190" y="226">7</text><text x="270" y="226">6</text><text x="350" y="226">5</text><text x="430" y="226">4</text><text x="510" y="226">3</text><text x="590" y="226">2</text><text x="670" y="226">1</text></g>
+<g font-size="15"><text x="190" y="252">Black/</text><text x="190" y="269">yellow</text><text x="270" y="260">Black</text><text x="350" y="260">Green</text><text x="430" y="260">Red</text><text x="510" y="252">Black/</text><text x="510" y="269">white</text><text x="590" y="260">Yellow</text><text x="670" y="260">Orange</text></g>
+<g font-size="15" font-weight="700" fill="#9fd0ff"><text x="190" y="302">GND</text><text x="270" y="302">SHIELD</text><text x="350" y="302">BUS −</text><text x="430" y="302">BUS +</text><text x="510" y="302">LIGHT −</text><text x="590" y="302">LIGHT +</text><text x="670" y="302">12V</text></g>
+</g>
+
+<!-- supply -->
+<rect x="735" y="374" width="80" height="32" rx="6" fill="#fff" stroke="#333" stroke-width="3"/><text x="775" y="396" class="m s b">1A fuse</text>
+<rect x="860" y="330" width="200" height="120" rx="10" fill="#fff3e6" stroke="#333" stroke-width="3"/>
+<text x="960" y="365" class="m b" font-size="20">12 V supply</text>
+<text x="876" y="400" font-size="30" class="b">+</text><text x="1044" y="400" font-size="30" class="b e">−</text>
+<text x="830" y="535" class="m s">Yellow and black/white only power the backlight (optional)</text>
+
+<!-- resistors -->
+<path class="g" d="M350 720H50"/><path class="g" d="M430 720H1150"/>
+<g fill="#222"><circle cx="350" cy="720" r="9"/><circle cx="430" cy="720" r="9"/></g>
+<g fill="#f3e2c0" stroke="#333" stroke-width="3"><rect x="319" y="575" width="62" height="80" rx="8"/><rect x="399" y="575" width="62" height="80" rx="8"/><rect x="150" y="698" width="100" height="44" rx="8"/><rect x="560" y="698" width="100" height="44" rx="8"/></g>
+<g class="m b" font-size="19"><text x="350" y="622">4.7k</text><text x="430" y="622">4.7k</text><text x="200" y="727">8.2k</text><text x="610" y="727">8.2k</text></g>
+<text x="690" y="600" class="t b">Resistors drop 5 V to about 3.2 V</text>
+<text x="690" y="625" class="s">4.7k: yellow, violet, red. 8.2k: grey, red, red.</text>
+<text x="480" y="800" class="t b">Measure at these two dots before connecting the Zero:</text>
+<text x="480" y="824" class="s">neither should go above about 3.2 V to ground.</text>
+<!-- RP2040-Zero from above, USB-C at the bottom. 13.33 px per mm -->
+<text x="740" y="878" class="m t b">Seen from above, USB-C at the bottom</text>
+<rect x="620" y="930" width="240" height="313" rx="12" fill="#1d4f91" stroke="#333" stroke-width="3"/>
+<rect x="688" y="1160" width="104" height="96" rx="8" fill="#c9ced6" stroke="#333" stroke-width="3"/>
+<text x="740" y="1215" class="m t b">USB-C</text>
+<text x="740" y="1284" class="m t b">to computer</text>
+<text x="740" y="1075" class="m wh b" font-size="22">RP2040-Zero</text>
+<circle cx="620" cy="1222" r="7" fill="#b9bec6" stroke="#333"/><text x="638" y="1228" class="" font-size="14" fill="#a9c3e6">0</text>
+<circle cx="860" cy="1222" r="7" fill="#b9bec6" stroke="#333"/><text x="842" y="1228" class=" e" font-size="14" fill="#a9c3e6">5V</text>
+<circle cx="620" cy="1188" r="10" fill="#f5d36b" stroke="#333"/><text x="638" y="1194" class="b" font-size="19" fill="#fff">1</text>
+<circle cx="860" cy="1188" r="10" fill="#f5d36b" stroke="#333"/><text x="842" y="1194" class="b e" font-size="17" fill="#fff">GND</text>
+<circle cx="620" cy="1154" r="10" fill="#f5d36b" stroke="#333"/><text x="638" y="1160" class="b" font-size="19" fill="#fff">2</text>
+<circle cx="860" cy="1154" r="7" fill="#b9bec6" stroke="#333"/><text x="842" y="1160" class=" e" font-size="14" fill="#a9c3e6">3V3</text>
+<circle cx="620" cy="1120" r="7" fill="#b9bec6" stroke="#333"/><text x="638" y="1126" class="" font-size="14" fill="#a9c3e6">3</text>
+<circle cx="860" cy="1120" r="7" fill="#b9bec6" stroke="#333"/><text x="842" y="1126" class=" e" font-size="14" fill="#a9c3e6">29</text>
+<circle cx="620" cy="1086" r="7" fill="#b9bec6" stroke="#333"/><text x="638" y="1092" class="" font-size="14" fill="#a9c3e6">4</text>
+<circle cx="860" cy="1086" r="7" fill="#b9bec6" stroke="#333"/><text x="842" y="1092" class=" e" font-size="14" fill="#a9c3e6">28</text>
+<circle cx="620" cy="1052" r="7" fill="#b9bec6" stroke="#333"/><text x="638" y="1058" class="" font-size="14" fill="#a9c3e6">5</text>
+<circle cx="860" cy="1052" r="7" fill="#b9bec6" stroke="#333"/><text x="842" y="1058" class=" e" font-size="14" fill="#a9c3e6">27</text>
+<circle cx="620" cy="1018" r="7" fill="#b9bec6" stroke="#333"/><text x="638" y="1024" class="" font-size="14" fill="#a9c3e6">6</text>
+<circle cx="860" cy="1018" r="7" fill="#b9bec6" stroke="#333"/><text x="842" y="1024" class=" e" font-size="14" fill="#a9c3e6">26</text>
+<circle cx="620" cy="984" r="7" fill="#b9bec6" stroke="#333"/><text x="638" y="990" class="" font-size="14" fill="#a9c3e6">7</text>
+<circle cx="860" cy="984" r="7" fill="#b9bec6" stroke="#333"/><text x="842" y="990" class=" e" font-size="14" fill="#a9c3e6">15</text>
+<circle cx="620" cy="950" r="7" fill="#b9bec6" stroke="#333"/><text x="638" y="956" class="" font-size="14" fill="#a9c3e6">8</text>
+<circle cx="860" cy="950" r="7" fill="#b9bec6" stroke="#333"/><text x="842" y="956" class=" e" font-size="14" fill="#a9c3e6">14</text>
+<circle cx="672" cy="930" r="7" fill="#b9bec6" stroke="#333"/><text x="672" y="955" class="m" font-size="14" fill="#a9c3e6">9</text>
+<circle cx="706" cy="930" r="7" fill="#b9bec6" stroke="#333"/><text x="706" y="955" class="m" font-size="14" fill="#a9c3e6">10</text>
+<circle cx="740" cy="930" r="7" fill="#b9bec6" stroke="#333"/><text x="740" y="955" class="m" font-size="14" fill="#a9c3e6">11</text>
+<circle cx="774" cy="930" r="7" fill="#b9bec6" stroke="#333"/><text x="774" y="955" class="m" font-size="14" fill="#a9c3e6">12</text>
+<circle cx="808" cy="930" r="7" fill="#b9bec6" stroke="#333"/><text x="808" y="955" class="m" font-size="14" fill="#a9c3e6">13</text>
+
+<!-- notes -->
+<rect x="50" y="1330" width="1100" height="170" rx="10" fill="#fff8d6" stroke="#c9a400" stroke-width="2"/>
+<g class="t"><text x="72" y="1362" class="b">Before you power it</text>
+<text x="72" y="1390">• Never connect 12 V to red, green or the Zero. The Zero is powered by USB.</text>
+<text x="72" y="1417">• Never connect red or green to the Zero without the resistors.</text>
+<text x="72" y="1444">• With the Zero disconnected, check red and green never read above about 5 V to ground.</text>
+<text x="72" y="1471">• The firmware also sends through these resistors, so keep the 4.7k ones in line with red and green.</text></g>
+</svg>

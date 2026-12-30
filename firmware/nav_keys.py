@@ -1,4 +1,4 @@
-# Turns the 350Z nav switch into a USB keyboard (RP2040-Zero or Pico).
+# Turns the 350Z nav switch into a USB keyboard (RP2040-Zero).
 # Needs navswitch.py and the usb-device-keyboard library.
 
 import time
