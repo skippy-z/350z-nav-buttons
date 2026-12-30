@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>350Z nav switch to Pico wiring</title>
+<style>
+body{margin:0;background:#fff}
+svg{display:block;font-family:"Segoe UI",Arial,sans-serif}
+.o{fill:none;stroke:#333;stroke-width:11;stroke-linejoin:round}
+.w{fill:none;stroke-width:7;stroke-linejoin:round}
+.g{fill:none;stroke:#222;stroke-width:7;stroke-linejoin:round}
+.t{font-size:17px;fill:#222}.b{font-weight:700}.m{text-anchor:middle}.e{text-anchor:end}
+.wh{fill:#fff}.s{font-size:15px}
+</style></head><body>
+<svg width="1200" height="1620" viewBox="0 0 1200 1620">
+<rect width="1200" height="1620" fill="#fff"/>
+<text x="600" y="48" class="m b" font-size="30">350Z nav switch → Raspberry Pi Pico</text>
+<text x="600" y="80" class="m t">Resistor-only version, no extra chip. Dots are joins. On an RP2040-Zero use the pins marked 1, 2 and GND.</text>
+
+<!-- ground rail -->
+<path class="g" d="M50 1294V125H1150V720"/>
+<text x="600" y="115" class="m t b">COMMON GROUND</text>
+
+<!-- connector wires -->
+<path class="g" d="M190 320V370H50"/><path class="w" stroke="#ffd400" style="stroke-width:3" d="M190 320V370H50"/>
+<path class="g" d="M270 320V415H50"/>
+<path class="o" d="M350 320V1126H580"/><path class="w" stroke="#1f9d4d" d="M350 320V1126H580"/>
+<path class="o" d="M430 320V1042H580"/><path class="w" stroke="#e02424" d="M430 320V1042H580"/>
+<path class="g" d="M510 320V500H1150"/><path class="w" stroke="#fff" style="stroke-width:3" d="M510 320V500H1150"/>
+<path class="o" d="M590 320V390H670"/><path class="w" stroke="#ffd400" d="M590 320V390H670"/>
+<path class="o" d="M670 320V390H860"/><path class="w" stroke="#ff7a1a" d="M670 320V390H860"/>
+<path class="g" d="M1060 390H1150"/>
+<g fill="#222"><circle cx="50" cy="370" r="9"/><circle cx="50" cy="415" r="9"/><circle cx="670" cy="390" r="9"/><circle cx="1150" cy="390" r="9"/><circle cx="1150" cy="500" r="9"/><circle cx="50" cy="720" r="9"/><circle cx="350" cy="720" r="9"/><circle cx="430" cy="720" r="9"/><circle cx="1150" cy="720" r="9"/></g>
+
+<!-- connector -->
+<text x="430" y="172" class="m t b">Black connector: wire side, numbers facing you</text>
+<rect x="145" y="188" width="570" height="134" rx="8" fill="#26282c"/>
+<g class="m" fill="#fff">
+<g font-size="30" font-weight="700"><text x="190" y="226">7</text><text x="270" y="226">6</text><text x="350" y="226">5</text><text x="430" y="226">4</text><text x="510" y="226">3</text><text x="590" y="226">2</text><text x="670" y="226">1</text></g>
+<g font-size="15"><text x="190" y="252">Black/</text><text x="190" y="269">yellow</text><text x="270" y="260">Black</text><text x="350" y="260">Green</text><text x="430" y="260">Red</text><text x="510" y="252">Black/</text><text x="510" y="269">white</text><text x="590" y="260">Yellow</text><text x="670" y="260">Orange</text></g>
+<g font-size="15" font-weight="700" fill="#9fd0ff"><text x="190" y="302">GND</text><text x="270" y="302">SHIELD</text><text x="350" y="302">BUS −</text><text x="430" y="302">BUS +</text><text x="510" y="302">LIGHT −</text><text x="590" y="302">LIGHT +</text><text x="670" y="302">12V</text></g>
+</g>
+
+<!-- supply -->
+<rect x="735" y="374" width="80" height="32" rx="6" fill="#fff" stroke="#333" stroke-width="3"/><text x="775" y="396" class="m s b">1A fuse</text>
+<rect x="860" y="330" width="200" height="120" rx="10" fill="#fff3e6" stroke="#333" stroke-width="3"/>
+<text x="960" y="365" class="m b" font-size="20">12V supply</text>
+<text x="876" y="400" font-size="30" class="b">+</text><text x="1044" y="400" font-size="30" class="b e">−</text>
+<text x="830" y="535" class="m s">Yellow and black/white only power the backlight (optional)</text>
+
+<!-- transceiver wires -->
+<path class="g" d="M350 720H50"/><path class="g" d="M430 720H1150"/><path class="g" d="M50 1294H580"/>
+<g fill="#222"><circle cx="350" cy="720" r="9"/><circle cx="430" cy="720" r="9"/></g>
+<g fill="#f3e2c0" stroke="#333" stroke-width="3"><rect x="319" y="575" width="62" height="80" rx="8"/><rect x="399" y="575" width="62" height="80" rx="8"/><rect x="150" y="698" width="100" height="44" rx="8"/><rect x="560" y="698" width="100" height="44" rx="8"/></g>
+<g class="m b" font-size="19"><text x="350" y="622">4.7k</text><text x="430" y="622">4.7k</text><text x="200" y="727">8.2k</text><text x="610" y="727">8.2k</text></g>
+<text x="690" y="600" class="t b">Resistors drop 5V to about 3.2V</text>
+<text x="690" y="625" class="s">4.7k: yellow, violet, red. 8.2k: grey, red, red.</text>
+<text x="480" y="800" class="t b">Measure at these two dots before connecting the Pico:</text>
+<text x="480" y="824" class="s">neither should go above about 3.2V to ground.</text>
+<!-- pico -->
+<text x="700" y="890" class="m t b">USB to computer</text>
+<rect x="655" y="905" width="90" height="55" rx="6" fill="#c9ced6" stroke="#333" stroke-width="3"/>
+<rect x="580" y="945" width="240" height="440" rx="12" fill="#1c7a45" stroke="#333" stroke-width="3"/>
+<g fill="#f5d36b" stroke="#333"><circle cx="580" cy="1042" r="10"/><circle cx="580" cy="1126" r="10"/><circle cx="580" cy="1294" r="10"/></g><g class="wh b" font-size="18"><text x="598" y="1048">GP1 · pin 2</text><text x="598" y="1132">GP2 · pin 4</text><text x="598" y="1300">GND · pin 8</text></g>
+<text x="700" y="1355" class="m wh b" font-size="22">Raspberry Pi Pico</text>
+
+<!-- notes -->
+<rect x="50" y="1420" width="1100" height="170" rx="10" fill="#fff8d6" stroke="#c9a400" stroke-width="2"/>
+<g class="t"><text x="72" y="1452" class="b">Before you power it</text>
+<text x="72" y="1480">• Never connect 12V to red, green or the Pico. The Pico is powered by USB.</text>
+<text x="72" y="1507">• Never connect red or green to the Pico without the resistors.</text>
+<text x="72" y="1534">• With the Pico disconnected, check red and green never read above about 5V to ground.</text>
+<text x="72" y="1561">• The firmware also sends through these resistors, so keep the 4.7k ones in line with red and green.</text></g>
+</svg></body></html>
